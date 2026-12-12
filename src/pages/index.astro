@@ -1,5 +1,5 @@
 ---
-import {photos,versions,builds,release} from '../data'
+import {photos,versions,builds,release,releases,tag} from '../data'
 import '../style.css'
 const url=new URL('/',Astro.site ?? Astro.url)
 ---
@@ -16,7 +16,7 @@ const url=new URL('/',Astro.site ?? Astro.url)
 <header id="atas"><nav><a class="brand" href="#atas"><i></i> XYNOOS</a><a href="#cerita">Dunia</a><a href="#galeri">Galeri</a><a href="#versi">Riwayat</a><a href="#unduh">Unduh ↓</a></nav>
 <div class="hero"><small>01 &nbsp; / &nbsp; SURVIVAL OFFLINE &nbsp; + &nbsp; 2.5D</small>
 <h1>AFTERFALL</h1><p>Survive. Build. Evolve. Reclaim the World.</p>
-<a class="cta" href="#film">▶ &nbsp; Tonton gameplay</a><a class="link" href="#unduh">Akses RC1 ↘</a></div>
+<a class="cta" href="#film">▶ &nbsp; Tonton gameplay</a><a class="link" href="#unduh">Unduh RC1 ↘</a></div>
 <div class="coord"><span>LEMBAH &nbsp; / &nbsp; 271884</span><span>BUILD 1.0.0-RC.1</span></div></header>
 <main>
 <section id="cerita" class="split">
@@ -29,10 +29,11 @@ const url=new URL('/',Astro.site ?? Astro.url)
 <div class="grid">{photos.map(([file,name],i)=><a href={'/'+file+'.webp'}><img width="1280" height="800" loading="lazy" src={'/'+file+'.webp'} alt={name}/><strong>0{i+1} &nbsp; / &nbsp; {name} ↗</strong></a>)}</div></section>
 <section id="versi" class="split"><div><small>04 &nbsp; / &nbsp; CHANGELOG</small><h2>Riwayat rilis</h2></div>
 <div>{versions.map(([v,name,copy])=><article><small>{v}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></section>
-<section id="unduh"><small>05 &nbsp; / &nbsp; AKSES TERBATAS</small><h2>Uji AFTERFALL</h2>
-<p>Build uji privat memerlukan login GitHub dan izin repositori. {release?'Pilih paket sesuai perangkat.':'Paket belum diterbitkan di GitHub Releases.'}</p>
-{builds.map(([os,arch,file])=><div class="row"><h3>{os}</h3><span>{arch}</span>{release?<a href={release+'Afterfall-RC1-'+file}>Unduh privat ↓</a>:<span>Belum tersedia</span>}</div>)}
-{release && <a href={release+'SHA256SUMS.txt'}>Checksum SHA-256 ↗</a>}
+<section id="unduh"><small>05 &nbsp; / &nbsp; RELEASE CANDIDATE 01</small><h2>Uji AFTERFALL</h2>
+<p>Pilih platform untuk mengunduh RC1 tanpa login. Cadangkan save lama sebelum bermain. Versi ini masih dalam pengujian.</p>
+{builds.map(([os,arch,file])=><div class="row"><h3>{os}</h3><span>{arch}</span><a aria-label={'Unduh AFTERFALL RC1 untuk '+os} href={release+'Afterfall-RC1-'+file}>Unduh ↓</a></div>)}
+<div class="downloads"><a href={release+'SHA256SUMS.txt'}>Checksum SHA-256 ↓</a><a href={releases+'tag/'+tag}>Catatan rilis di GitHub ↗</a></div>
+<p>Linux sudah diuji di lingkungan virtual. Windows dan Android belum diuji pada perangkat fisik. Paket Windows belum ditandatangani. APK memakai kunci uji sementara.</p>
 <div class="split specs"><div><h3>Target perangkat</h3><p>Desktop x86-64, OpenGL 3.3, RAM 4 GB. Target uji Intel N5000 dan UHD 605. Android 7.0+, OpenGL ES 3.0, target RAM 2 GB pada SM-T295.</p><p>Performa perangkat target belum terverifikasi. APK bertanda tangan uji.</p></div><div><h3>Agenda berikutnya</h3><p>Uji sesi panjang, kontrol layar sentuh, dan penggunaan memori. Tinjau jalur partner, persimpangan kendaraan, variasi seed dan keseimbangan produksi hingga era terakhir.</p></div></div></section>
 </main><footer><span>XYNOOS &nbsp; / &nbsp; AFTERFALL</span><a href="#atas">Kembali ke atas ↑</a></footer>
 </body></html>
