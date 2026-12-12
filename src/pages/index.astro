@@ -1,0 +1,38 @@
+---
+import {photos,versions,builds,release} from '../data'
+import '../style.css'
+const url=new URL('/',Astro.site ?? Astro.url)
+---
+<!doctype html>
+<html lang="id"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AFTERFALL — Survival di lembah Indonesia | XYNOOS</title>
+<meta name="description" content="Jelajahi lembah, bangun kamp dan hidupkan relai dalam game survival offline 2.5D. Lihat gameplay AFTERFALL dan catatan uji RC1."/>
+<meta property="og:title" content="AFTERFALL · XYNOOS"/><meta property="og:type" content="website"/>
+{Astro.site && <link rel="canonical" href={url}/>}
+{Astro.site && <meta property="og:image" content={new URL('Pier.webp',url)}/>}
+<link rel="icon" href="/icon.png"/><link rel="preload" href="/title.ttf" as="font" type="font/ttf" crossorigin/>
+</head><body>
+<header id="atas"><nav><a class="brand" href="#atas"><i></i> XYNOOS</a><a href="#cerita">Dunia</a><a href="#galeri">Galeri</a><a href="#versi">Riwayat</a><a href="#unduh">Unduh ↓</a></nav>
+<div class="hero"><small>01 &nbsp; / &nbsp; SURVIVAL OFFLINE &nbsp; + &nbsp; 2.5D</small>
+<h1>AFTERFALL</h1><p>Survive. Build. Evolve. Reclaim the World.</p>
+<a class="cta" href="#film">▶ &nbsp; Tonton gameplay</a><a class="link" href="#unduh">Akses RC1 ↘</a></div>
+<div class="coord"><span>LEMBAH &nbsp; / &nbsp; 271884</span><span>BUILD 1.0.0-RC.1</span></div></header>
+<main>
+<section id="cerita" class="split">
+<div><small>02 &nbsp; / &nbsp; ANTARA DUA KOTA</small><h2>Satu kamp.<br/>Enam era.</h2></div>
+<div><p>Di antara klinik kosong dan dermaga yang ditinggalkan, masih ada orang yang menunggu bantuan. Pilih Raka atau Laras, masuk sendiri atau bersama satu partner NPC.</p>
+<p>Kumpulkan kayu untuk dapur pertama. Bawa air ke kebun, tarik kabel ke pompa dan temukan suku cadang di tepi sungai. Tujuan akhirnya adalah menghidupkan kembali jaringan relai.</p></div>
+</section>
+<figure id="film"><video controls playsinline preload="none" poster="/Market.webp" src="/field.mp4" aria-label="Rekaman permainan tanpa dialog, dari kamp ke klinik"></video><figcaption>REKAMAN GODOT &nbsp; / &nbsp; DUO &nbsp; · &nbsp; 00:14 <span>Rute uji dengan perpindahan lokasi</span></figcaption></figure>
+<section id="galeri"><small>03 &nbsp; / &nbsp; CATATAN LAPANGAN</small><h2>Jejak penyintas</h2>
+<div class="grid">{photos.map(([file,name],i)=><a href={'/'+file+'.webp'}><img width="1280" height="800" loading="lazy" src={'/'+file+'.webp'} alt={name}/><strong>0{i+1} &nbsp; / &nbsp; {name} ↗</strong></a>)}</div></section>
+<section id="versi" class="split"><div><small>04 &nbsp; / &nbsp; CHANGELOG</small><h2>Riwayat rilis</h2></div>
+<div>{versions.map(([v,name,copy])=><article><small>{v}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></section>
+<section id="unduh"><small>05 &nbsp; / &nbsp; AKSES TERBATAS</small><h2>Uji AFTERFALL</h2>
+<p>Build uji privat memerlukan login GitHub dan izin repositori. {release?'Pilih paket sesuai perangkat.':'Paket belum diterbitkan di GitHub Releases.'}</p>
+{builds.map(([os,arch,file])=><div class="row"><h3>{os}</h3><span>{arch}</span>{release?<a href={release+'Afterfall-RC1-'+file}>Unduh privat ↓</a>:<span>Belum tersedia</span>}</div>)}
+{release && <a href={release+'SHA256SUMS.txt'}>Checksum SHA-256 ↗</a>}
+<div class="split specs"><div><h3>Target perangkat</h3><p>Desktop x86-64, OpenGL 3.3, RAM 4 GB. Target uji Intel N5000 dan UHD 605. Android 7.0+, OpenGL ES 3.0, target RAM 2 GB pada SM-T295.</p><p>Performa perangkat target belum terverifikasi. APK bertanda tangan uji.</p></div><div><h3>Agenda berikutnya</h3><p>Uji sesi panjang, kontrol layar sentuh, dan penggunaan memori. Tinjau jalur partner, persimpangan kendaraan, variasi seed dan keseimbangan produksi hingga era terakhir.</p></div></div></section>
+</main><footer><span>XYNOOS &nbsp; / &nbsp; AFTERFALL</span><a href="#atas">Kembali ke atas ↑</a></footer>
+</body></html>
