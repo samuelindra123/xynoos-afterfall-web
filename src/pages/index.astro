@@ -1,5 +1,5 @@
 ---
-import {photos,versions,builds,release,releases,tag} from '../data'
+import {photos,versions,builds,release,releases,tag,redeemCodes} from '../data'
 import '../style.css'
 const url=new URL('/',Astro.site ?? Astro.url)
 ---
@@ -10,30 +10,41 @@ const url=new URL('/',Astro.site ?? Astro.url)
 <meta name="description" content="Jelajahi lembah, bangun kamp dan hidupkan relai dalam game survival offline 2.5D. Lihat gameplay AFTERFALL dan catatan uji The Living Wilderness."/>
 <meta property="og:title" content="AFTERFALL · XYNOOS"/><meta property="og:type" content="website"/>
 {Astro.site && <link rel="canonical" href={url}/>}
-{Astro.site && <meta property="og:image" content={new URL('Pier.webp',url)}/>}
+{Astro.site && <meta property="og:image" content={new URL('FieldRC2.webp',url)}/>}
 <link rel="icon" href="/icon.png"/><link rel="preload" href="/title.ttf" as="font" type="font/ttf" crossorigin/>
 </head><body>
 <header id="atas"><nav><a class="brand" href="#atas"><i></i> XYNOOS</a><a href="#cerita">Dunia</a><a href="#galeri">Galeri</a><a href="#versi">Riwayat</a><a href="#unduh">Unduh ↓</a></nav>
 <div class="hero"><small>01 &nbsp; / &nbsp; SURVIVAL OFFLINE &nbsp; + &nbsp; 2.5D</small>
 <h1>AFTERFALL</h1><p>The Living Wilderness</p>
-<a class="cta" href="#film">▶ &nbsp; Lihat sesi uji</a><a class="link" href="#unduh">Unduh RC1 ↘</a></div>
-<div class="coord"><span>LEMBAH &nbsp; / &nbsp; 271884</span><span>PRATINJAU 1.0.0-RC.2</span></div></header>
+<a class="cta" href="#film">▶ &nbsp; Lihat sesi uji</a><a class="link" href="#unduh">Unduh RC2 ↘</a></div>
+<div class="coord"><span>LEMBAH &nbsp; / &nbsp; 271884</span><span>PRE-RELEASE 1.0.0-RC.2</span></div></header>
 <main>
 <section id="cerita" class="split">
 <div><small>02 &nbsp; / &nbsp; THE LIVING WILDERNESS</small><h2>Satu kamp.<br/>Enam era.</h2></div>
 <div><p>Di antara klinik kosong dan dermaga yang ditinggalkan, masih ada orang yang menunggu bantuan. Pilih Raka atau Laras, masuk sendiri atau bersama satu partner NPC.</p>
-<p>Pasang kapak, pilih pohon dan bawa kayu ke dapur. Timba air sumur, nyalakan api dan tunggu air mendidih. Saat persediaan cukup, berangkatlah mencari Mira dan pulihkan jaringan relai.</p></div>
+<p>Pasang kapak, pilih pohon dan bawa kayu ke dapur. Timba air sumur, nyalakan api dan tunggu air mendidih. Saat persediaan cukup, berangkatlah mencari Mira dan pulihkan jaringan relai.</p>
+<ul><li>Timba dengan wadah, saring atau rebus air, lalu isi botol.</li><li>Siapkan bahan dan nyalakan api. Makanan bisa gosong atau basi.</li><li>Tugaskan partner DUO untuk menebang, menambang, memancing atau menyimpan hasil.</li><li>Tingkatkan fasilitas satu per satu hingga MAX. Klaim XC lewat jurnal, lalu tukarkan dengan kostum atau dekorasi.</li></ul></div>
 </section>
 <figure id="film"><video controls playsinline preload="none" poster="/FieldRC2.webp" src="/wilderness.mp4" aria-label="Render ulang sesi uji DUO dari persediaan awal sampai mengolah air"></video><figcaption>RC2 &nbsp; / &nbsp; SIMULASI INPUT DUO <span>Render ulang dari perintah gambar Godot. Tekstur tanah dan cahaya dapat berbeda.</span></figcaption></figure>
 <section id="galeri"><small>03 &nbsp; / &nbsp; CATATAN LAPANGAN</small><h2>Sesi uji RC2</h2>
 <div class="grid">{photos.map(([file,name],i)=><a href={'/'+file+'.webp'}><img width="1280" height="800" loading="lazy" src={'/'+file+'.webp'} alt={name}/><strong>0{i+1} &nbsp; / &nbsp; {name} ↗</strong></a>)}</div></section>
 <section id="versi" class="split"><div><small>04 &nbsp; / &nbsp; CHANGELOG</small><h2>Riwayat rilis</h2></div>
 <div>{versions.map(([v,name,copy])=><article><small>{v}</small><h3>{name}</h3><p>{copy}</p></article>)}</div></section>
-<section id="unduh"><small>05 &nbsp; / &nbsp; RELEASE CANDIDATE 01</small><h2>Uji AFTERFALL</h2>
-<p>Unduhan publik saat ini berisi RC1. Fitur dan gambar RC2 di atas masih dalam pengujian terbatas. Cadangkan save lama sebelum bermain. Versi ini masih dalam pengujian.</p>
-{builds.map(([os,arch,file])=><div class="row"><h3>{os}</h3><span>{arch}</span><a aria-label={'Unduh AFTERFALL RC1 untuk '+os} href={release+'Afterfall-RC1-'+file}>Unduh ↓</a></div>)}
+<section id="unduh"><small>05 &nbsp; / &nbsp; PRE-RELEASE · 1.0.0-RC.2</small><h2>Uji AFTERFALL</h2>
+<p>The Living Wilderness RC2 sudah dapat dimainkan. Unduh tanpa login. Cadangkan save lama sebelum mencoba dunia yang sudah ada.</p>
+{builds.map(([os,arch,file])=><div class="row"><h3>{os}</h3><span>{arch}</span><a aria-label={'Unduh AFTERFALL RC2 untuk '+os} href={release+file}>Unduh ↓</a></div>)}
 <div class="downloads"><a href={release+'SHA256SUMS.txt'}>Checksum SHA-256 ↓</a><a href={releases+'tag/'+tag}>Catatan rilis di GitHub ↗</a></div>
-<p>Linux sudah diuji di lingkungan virtual. Windows dan Android belum diuji pada perangkat fisik. Paket Windows belum ditandatangani. APK memakai kunci uji sementara.</p>
-<div class="split specs"><div><h3>Target perangkat</h3><p>Desktop x86-64, OpenGL 3.3, RAM 4 GB. Target uji Intel N5000 dan UHD 605. Android 7.0+, OpenGL ES 3.0, target RAM 2 GB pada SM-T295.</p><p>Performa perangkat target belum terverifikasi. APK bertanda tangan uji.</p></div><div><h3>Agenda berikutnya</h3><p>Uji RC2 pada N5000 dan perangkat Android, termasuk kontrol layar sentuh dan penggunaan memori. Tinjau jalur partner, persimpangan kendaraan, variasi seed dan keseimbangan produksi hingga era terakhir.</p></div></div></section>
+<div class="split specs">
+<div><h3>Instalasi</h3><ul>
+<li><strong>Linux.</strong> Ekstrak ZIP, jalankan <code>chmod +x Afterfall.x86_64</code> di folder hasil ekstraksi, lalu <code>./Afterfall.x86_64</code>.</li>
+<li><strong>Windows.</strong> Ekstrak seluruh ZIP lalu buka <code>Afterfall.exe</code>. EXE belum ditandatangani.</li>
+<li><strong>Android.</strong> Cocokkan checksum, lalu pasang APK di Android 7.0 atau lebih baru. APK memakai kunci uji dan dipasang terpisah dari RC1.</li>
+</ul><p>Di Linux, jalankan <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code> di folder unduhan sebelum mengekstrak.</p></div>
+<div><h3>Status pengujian</h3><p>Simulasi gameplay Linux mencapai Settlement. Paket Windows dan APK diperiksa, tetapi belum diuji pada perangkat fisik. Target Intel N5000, UHD 605 dan RAM 4 GB belum diukur. Mulai dengan profil Ultra Low pada perangkat rendah.</p><p>Rute partner di lorong sempit, kontrol layar kecil, sesi panjang dan progres manual sampai era terakhir masih perlu uji.</p></div>
+</div></section>
+<section id="redeem" class="split">
+<div><h2>Kode redeem</h2><p>Tekan <kbd>J</kbd> lalu pilih Redeem. Di layar sentuh buka Jeda → Jurnal • XC → Redeem. Kode bisa diklaim sekali per dunia.</p></div>
+<div><dl>{redeemCodes.map(([code,reward])=><div><dt><code>{code}</code></dt><dd>{reward}</dd></div>)}</dl></div>
+</section>
 </main><footer><span>XYNOOS &nbsp; / &nbsp; AFTERFALL</span><a href="#atas">Kembali ke atas ↑</a></footer>
 </body></html>
